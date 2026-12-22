@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isPackageName } from "@/shared/package-name";
 
 // Counted as string length, so the check costs nothing and runs before parsing.
 export const MAX_PACKAGE_JSON_CHARS = 1024 * 1024;
@@ -6,21 +7,13 @@ export const MAX_PACKAGE_LOCK_CHARS = 20 * 1024 * 1024;
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
 
-// Names are copied into the output, so only npm-shaped ones get through.
-const MAX_NAME_CHARS = 214;
-const PACKAGE_NAME =
-  /^(?:@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/i;
-
 function isDependencyMap(value: unknown): boolean {
   return (
     typeof value === "object" &&
     value !== null &&
     !Array.isArray(value) &&
     Object.entries(value).every(
-      ([name, range]) =>
-        name.length <= MAX_NAME_CHARS &&
-        PACKAGE_NAME.test(name) &&
-        typeof range === "string",
+      ([name, range]) => isPackageName(name) && typeof range === "string",
     )
   );
 }
