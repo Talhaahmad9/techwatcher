@@ -7,6 +7,7 @@ TechWatcher helps developers decide what to do about change in the software they
 ## Commands
 
 - `npm run dev`: development server
+- `npm test`: run the Vitest tests once
 - `npm run lint`: ESLint, including the module import rule
 - `npm run typecheck`: Next.js route types, then `tsc --noEmit`
 - `npm run build`: production build
